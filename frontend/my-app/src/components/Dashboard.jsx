@@ -73,7 +73,8 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Voice Biometric Card */}
           <div className="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-gray-300 overflow-hidden">
-            <div className="p-6 relative">
+            {/* <div className="p-6 relative"> */}
+            <div className="p-6 relative flex flex-col h-full">
               <div className="flex items-center justify-center mb-5">
   <img 
     src="/biometric.png" 
@@ -89,19 +90,15 @@ const Dashboard = () => {
                 <li className="flex items-center"><div className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></div>Voice Verification</li>
                 <li className="flex items-center"><div className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></div>Speaker Identification</li>
               </ul>
-              <div className="space-y-2">
+              {/* <div className="space-y-2"> */}
+              <div className="space-y-2 mt-auto">
                 <button
                   onClick={navigateToVoiceVerification}
                   className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition"
                 >
                   Verify Voice Sample
                 </button>
-                {/* <button
-                  onClick={navigateToVoiceBiometric}
-                  className="w-full py-2 border border-indigo-600 text-indigo-600 hover:bg-indigo-50 text-sm font-medium rounded-lg transition"
-                >
-                  Analyze Audio
-                </button> */}
+                
               </div>
             </div>
           </div>
@@ -111,7 +108,8 @@ const Dashboard = () => {
             onClick={navigateToInmateRegistration}
             className="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-gray-300 cursor-pointer"
           >
-            <div className="p-6">
+            {/* <div className="p-6"> */}
+            <div className="p-6 flex flex-col h-full">
               <div className="flex items-center justify-center mb-5">
   <img 
     src="/inmate.png" 
@@ -127,12 +125,14 @@ const Dashboard = () => {
                 <li className="flex items-center"><div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>Voice Profile Creation</li>
                 <li className="flex items-center"><div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>Biometric Registration</li>
               </ul>
-              <div className="flex items-center text-green-600 font-medium text-sm group-hover:text-green-700">
-                Register New
-                <svg className="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-              </div>
+              <div className="mt-auto">
+  <button
+    className="w-full py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg transition"
+  >
+    Register New Inmate
+  </button>
+</div>
+ 
             </div>
           </div>
 
@@ -141,7 +141,8 @@ const Dashboard = () => {
             onClick={navigateToSyntheticDetection}
             className="group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-gray-300 cursor-pointer"
           >
-            <div className="p-6">
+            {/* <div className="p-6"> */}
+            <div className="p-6 flex flex-col h-full">
               <div className="flex items-center justify-center mb-5">
   <img 
     src="/synthetic.png" 
@@ -157,12 +158,13 @@ const Dashboard = () => {
                 <li className="flex items-center"><div className="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>Deepfake Detection</li>
                 <li className="flex items-center"><div className="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>AI Voice Analysis</li>
               </ul>
-              <div className="flex items-center text-purple-600 font-medium text-sm group-hover:text-purple-700">
-                Start Detection
-                <svg className="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-              </div>
+              <div className="mt-auto">
+  <button
+    className="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium rounded-lg transition"
+  >
+    Start Detection
+  </button>
+</div>
             </div>
           </div>
         </div>

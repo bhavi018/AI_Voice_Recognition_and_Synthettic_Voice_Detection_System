@@ -1,17 +1,63 @@
-# 🎤 AI Voice Recognition & Deepfake Detection System
+# 🛡️ AI Voice Recognition & Deepfake Detection System
 
-**Digital Forensics Platform for Law Enforcement**
+### _Digital Forensics Platform for Law Enforcement_
 
-Advanced voice biometric identification and AI-powered synthetic voice detection for criminal investigations.
+Developed for **Goa Police Hackathon 2025**
 
-## 🚀 Quick Start
+---
+
+## 🚀 Overview
+
+This project provides an **AI-powered forensic platform** to assist law enforcement in:
+
+- 🔍 **Voice Biometrics:** Identify and verify suspects by their voice.
+- 🤖 **Deepfake Detection:** Detect AI-generated or synthetic voices.
+- 🧾 **Forensic Reporting:** Generate tamper-proof, HMAC-signed forensic reports with QR-based verification.
+
+---
+
+## 🧠 Features
+
+### 1️⃣ Voice Biometric Recognition
+
+- Speaker Identification (1:N)
+- Speaker Verification (1:1)
+- Confidence Scoring based on ECAPA-TDNN embeddings
+
+### 2️⃣ Synthetic Voice Detection
+
+- Transformer-based multi-model analysis
+- Detects AI-generated voices from platforms like ElevenLabs, FakeYou, etc.
+
+### 3️⃣ Digital Forensic Reporting
+
+- HMAC-SHA256 digital signatures
+- Auto-generated PDF/JSON reports
+- QR code verification for authenticity
+
+---
+
+## ⚙️ Tech Stack
+
+| Component     | Technology                                                      |
+| ------------- | --------------------------------------------------------------- |
+| Backend       | FastAPI (Python)                                                |
+| AI Models     | SpeechBrain (ECAPA-TDNN), Transformer-based Deepfake Classifier |
+| Database      | SQLite (demo) / PostgreSQL (production-ready)                   |
+| Visualization | Librosa, Matplotlib                                             |
+| Security      | JWT Auth, HMAC Digital Signatures                               |
+| Deployment    | Uvicorn / Localhost                                             |
+
+---
 
 ### Prerequisites
+
 - Python 3.8+
 - 8GB RAM minimum
 - Windows/Linux/macOS
 
 ### Installation
+
 ```bash
 # 1. Clone and setup
 git clone https://github.com/Sidnaik04/Goa4ce.git
@@ -34,6 +80,7 @@ python main2.py
 ```
 
 ### Access
+
 - **API Dashboard**: http://localhost:8000/docs
 - **Deepfake API**: http://localhost:3000/docs
 - **Default Login**: `officer` / `police123`
@@ -41,16 +88,19 @@ python main2.py
 ## 🔧 Core Features
 
 ### Voice Biometric Recognition
+
 - **Speaker Identification**: Match voices against suspect database
 - **Voice Verification**: Verify specific person identity
 - **Confidence Scoring**: 0.0-1.0 similarity scores
 
 ### AI Deepfake Detection
+
 - **Multi-Model Analysis**: Ensemble of transformer models
 - **Chunk Processing**: Segment-wise analysis
 - **Real-time Detection**: Fast synthetic voice identification
 
 ### Forensic Reporting
+
 - **Digital Signatures**: HMAC-signed reports
 - **Multi-format Export**: JSON, PDF reports
 - **QR Verification**: Report authenticity checks
@@ -58,12 +108,14 @@ python main2.py
 ## 📡 Key API Endpoints
 
 ### Authentication
+
 ```bash
 POST /auth/login
 {"username": "officer", "password": "police123"}
 ```
 
 ### Register Suspect
+
 ```bash
 POST /inmates
 Authorization: Bearer <token>
@@ -75,6 +127,7 @@ reference_audio: <file>
 ```
 
 ### Voice Analysis
+
 ```bash
 POST /upload
 Authorization: Bearer <token>
@@ -87,6 +140,7 @@ context: "Phone evidence"
 ```
 
 ### Deepfake Detection (No Auth)
+
 ```bash
 POST /api/v1/predict/
 Content-Type: multipart/form-data
@@ -97,6 +151,7 @@ file: <audio_file>
 ## 📊 Usage Scenarios
 
 ### Scenario 1: Verify Known Suspect
+
 ```bash
 # Upload with suspect code for 1:1 verification
 curl -X POST "http://localhost:8000/upload" \
@@ -106,6 +161,7 @@ curl -X POST "http://localhost:8000/upload" \
 ```
 
 ### Scenario 2: Identify Unknown Speaker
+
 ```bash
 # Upload without code for 1:N identification
 curl -X POST "http://localhost:8000/upload" \
@@ -114,6 +170,7 @@ curl -X POST "http://localhost:8000/upload" \
 ```
 
 ### Scenario 3: Quick Deepfake Check
+
 ```bash
 # Standalone synthetic detection
 curl -X POST "http://localhost:3000/api/v1/predict/" \
@@ -123,6 +180,7 @@ curl -X POST "http://localhost:3000/api/v1/predict/" \
 ## 🔍 Analysis Results
 
 ### Voice Match Response
+
 ```json
 {
   "speaker_match": true,
@@ -141,12 +199,14 @@ curl -X POST "http://localhost:3000/api/v1/predict/" \
 ```
 
 ### Confidence Thresholds
+
 - **Voice Match**: ≥0.6 (demo), ≥0.8 (production)
 - **Synthetic Detection**: ≥0.7 (suspicious), ≥0.85 (high confidence)
 
 ## 🛠️ Configuration
 
 ### Environment Variables (.env)
+
 ```bash
 JWT_SECRET=your-secret-key
 HMAC_KEY=your-hmac-key
@@ -157,6 +217,7 @@ MAX_UPLOAD_SIZE=50MB
 ```
 
 ### Supported Audio Formats
+
 - WAV, MP3, FLAC, M4A, OGG
 - Max size: 50MB
 - Optimal length: <30 seconds
@@ -164,6 +225,7 @@ MAX_UPLOAD_SIZE=50MB
 ## 🔧 Troubleshooting
 
 ### Common Issues
+
 ```bash
 # Models not loading
 python -c "from speechbrain.inference import EncoderClassifier; EncoderClassifier.from_hparams('speechbrain/spkrec-ecapa-voxceleb')"
@@ -179,6 +241,7 @@ export CUDA_VISIBLE_DEVICES=""  # Force CPU
 ```
 
 ### Performance Tips
+
 - Use GPU for faster processing
 - Pre-load models on startup
 - Increase worker threads for concurrent requests
@@ -186,6 +249,7 @@ export CUDA_VISIBLE_DEVICES=""  # Force CPU
 ## 🔒 Security
 
 ### Production Deployment
+
 - Use HTTPS/SSL certificates
 - Generate secure JWT/HMAC keys
 - Implement rate limiting
@@ -193,11 +257,13 @@ export CUDA_VISIBLE_DEVICES=""  # Force CPU
 - Set proper file permissions (750 for directories, 640 for files)
 
 ### Report Integrity
+
 - All reports digitally signed with HMAC-SHA256
 - File integrity verified with SHA256 hashes
 - QR codes enable quick authenticity verification
 
 ## 📁 File Structure
+
 ```
 data/
 ├── uploads/           # Audio files
@@ -212,12 +278,14 @@ data/
 ## 🎯 System Capabilities
 
 ### Voice Biometrics
+
 - **Accuracy**: 95%+ with quality audio samples
 - **Processing**: ~2-5 seconds per analysis
 - **Database**: Unlimited suspect registrations
 - **Formats**: Multi-format audio support
 
 ### Deepfake Detection
+
 - **Models**: 2 transformer-based detectors
 - **Accuracy**: 90%+ on common synthetic voices
 - **Speed**: Real-time analysis capability
