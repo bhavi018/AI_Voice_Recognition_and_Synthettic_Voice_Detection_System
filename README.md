@@ -2,8 +2,6 @@
 
 ### _Digital Forensics Platform for Law Enforcement_
 
-Developed for **Goa Police Hackathon 2025**
-
 ---
 
 ## 🚀 Overview
